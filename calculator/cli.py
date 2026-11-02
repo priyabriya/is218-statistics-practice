@@ -13,8 +13,8 @@ def prepare_command(text, session):
         raise ValueError("Enter a command; use help for examples.")
     name, *arguments = parts
     name = name.lower()
-    actions = {"history": HistoryCommand, "clear": ClearHistoryCommand}
-    # TODO: route last to LastCommand using the same action argument rules.
+    actions = {"history": HistoryCommand, "clear": ClearHistoryCommand,
+               "last": LastCommand}
     if name in actions:
         if arguments:
             raise ValueError(f"{name} does not accept values.")
@@ -37,8 +37,7 @@ def prepare_command(text, session):
         if len(values) != 2:
             raise ValueError("Use: csv mean/stddev/span PATH (a path without spaces).")
         operation, path = values
-        # TODO: allow span through this supplied source adapter too.
-        if operation.lower() not in {"mean", "stddev"}:
+        if operation.lower() not in {"mean", "stddev", "span"}:
             raise ValueError("CSV supports mean, stddev, or span.")
         values = read_csv_values(path)
         name = operation

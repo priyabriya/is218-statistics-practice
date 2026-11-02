@@ -16,13 +16,14 @@ class CalculationFactory:
         "sum": Operations.sum,
         "mean": Operations.mean,
         "stddev": Operations.stddev,
-        # TODO: register the two new operation callables.
+        "adjust": Operations.adjust,
+        "span": Operations.span,
     }
     operand_counts = {"add": 2, "subtract": 2, "multiply": 2, "divide": 2,
-                      "square": 1, "sqrt": 1, "power": 1}
-    # TODO: adjust is unary; span has variable arity (omit a fixed count).
-    allowed_options = {"power": {"exponent"}, "stddev": {"ddof"}}
-    # TODO: declare adjust's supported named settings; span accepts none.
+                      "square": 1, "sqrt": 1, "power": 1, "adjust": 1}
+    # Span has variable arity and accepts no named options.
+    allowed_options = {"power": {"exponent"}, "stddev": {"ddof"},
+                       "adjust": {"offset", "scale"}}
 
     @staticmethod
     def create(name: str, *values, **options) -> Calculation:
